@@ -169,3 +169,19 @@ async def test_all_mcp_tools(tmp_path: Path) -> None:
     )
     assert Path(twin["first_json"]).exists()
     assert "secret-passphrase" not in Path(twin["first_json"]).read_text(encoding="utf-8")
+
+
+async def test_validate_changes_reports_expected_schema() -> None:
+    backend = FakeBackend()
+    schema = SchemaIndex.from_file()
+    mcp = build_server(backend, schema=schema, config=BridgeConfig(allow_writes=False), manage_backend_lifespan=False)
+
+    with pytest.raises(Exception) as exc:
+        await mcp.call_tool(
+            "validate_changes",
+            {"endpoint": "os::02D105-T1", "operations": [{"path": "Device.WiFi.Radio.1.Channel", "value": "999"}]},
+        )
+    msg = str(exc.value)
+    assert "Set" in msg
+    assert "Add" in msg
+    assert "Delete" in msg
