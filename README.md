@@ -9,7 +9,7 @@ External TR-369 (USP) to Model Context Protocol (MCP) bridge for broadband gatew
 One MCP tool surface sits in front of two pluggable backends:
 
 - **Direct USP (`--backend usp`):** Speaks TR-369 USP 1.3 directly over MQTT 3.1.1. Run `--mode server` for the built-in MQTT broker (labs, containerlab twins, and direct LAN tests) or `--mode client` with `paho-mqtt` and TLS CA verification against an existing broker.
-- **Herder ACS (`--backend herder`):** Relays operations through the Herder HTTP API (`/v1/devices`, `/v1/tasks`, `/v1/devices/{id}/parameters`, `/v1/devices/{id}/events`) using Bearer API key auth. Falls back to cached parameters and stored device events when a gateway does not answer a live command.
+- **Herder ACS (`--backend herder`):** Relays operations through the Herder HTTP API (`/api/v1/devices`, `/api/v1/tasks`, `/api/v1/devices/{id}/parameters`, `/api/v1/devices/{id}/events`) using Bearer API key auth. Accepts base URLs with or without `/api` or `/api/v1`, parses native USP protojson task results, and falls back to cached parameters and stored device events when a gateway does not answer a live command.
 
 ## Tools
 

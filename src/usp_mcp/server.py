@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 
 from usp_mcp.backends.base import GatewayBackend, UspError
 from usp_mcp.guardrails import (
@@ -41,6 +42,32 @@ class BridgeConfig:
     twin_broker: str = "mqtt://203.0.113.1:1883"
     twin_controller_id: str = "self::usp-mcp"
     twin_router_image: str = "dot1os-router:latest"
+
+
+OPERATION_SCHEMA_HINT = (
+    "Each operation must be a single-key dict with one of: "
+    '{"Set": {"path": "Device.WiFi.Radio.1.Channel", "value": "6"}}, '
+    '{"Add": {"table": "Device.NAT.PortMapping.", "values": {"Alias": "web"}}}, '
+    '{"Delete": {"path": "Device.NAT.PortMapping.1."}}, or '
+    '{"RevertOwner": {"path": "Device.WiFi.Radio.1.Channel"}}.'
+)
+
+
+def _check_operation_shapes(operations: list[dict[str, Any]]) -> None:
+    if not isinstance(operations, list) or not operations:
+        raise ToolError(f"operations must be a non-empty list. {OPERATION_SCHEMA_HINT}")
+    for idx, op in enumerate(operations):
+        if not isinstance(op, dict) or len(op) != 1:
+            raise ToolError(f"operation[{idx}] has invalid shape {op!r}. {OPERATION_SCHEMA_HINT}")
+        key, body = next(iter(op.items()))
+        if key not in ("Set", "Add", "Delete", "RevertOwner") or not isinstance(body, dict):
+            raise ToolError(f"operation[{idx}] has invalid variant {key!r}. {OPERATION_SCHEMA_HINT}")
+        if key == "Set" and ("path" not in body or "value" not in body):
+            raise ToolError(f"operation[{idx}] Set requires 'path' and 'value'. {OPERATION_SCHEMA_HINT}")
+        if key == "Add" and "table" not in body:
+            raise ToolError(f"operation[{idx}] Add requires 'table' (and optional 'values'). {OPERATION_SCHEMA_HINT}")
+        if key in ("Delete", "RevertOwner") and "path" not in body:
+            raise ToolError(f"operation[{idx}] {key} requires 'path'. {OPERATION_SCHEMA_HINT}")
 
 
 def _wrap_response(data: Any, secret_paths: set[str]) -> dict[str, Any]:
@@ -175,7 +202,10 @@ def build_server(
     @mcp.tool()
     async def get_parameters(endpoint: str, paths: list[str]) -> dict[str, Any]:
         """Read TR-181 parameter values for the given paths (secrets are always redacted)."""
-        result = await backend.get(endpoint, paths)
+        try:
+            result = await backend.get(endpoint, paths)
+        except (UspError, TimeoutError, ValueError) as exc:
+            raise ToolError(str(exc)) from exc
         return _wrap_response({"endpoint": endpoint, "objects": result}, schema.secret_paths)
 
     @mcp.tool()
@@ -197,7 +227,10 @@ def build_server(
         reference_list: list[str] | None = None,
     ) -> dict[str, Any]:
         """Replay buffered in-memory gateway events with optional RFC 3339 UTC bounds and prefix filters."""
-        result = await backend.replay_events(endpoint, since=since, until=until, reference_list=reference_list)
+        try:
+            result = await backend.replay_events(endpoint, since=since, until=until, reference_list=reference_list)
+        except (UspError, TimeoutError, ValueError) as exc:
+            raise ToolError(str(exc)) from exc
         payload = {
             "endpoint": endpoint,
             "buffer_start": result.buffer_start,
@@ -227,14 +260,28 @@ def build_server(
         cmd = ALLOWED_DIAGNOSTICS.get(diagnostic)
         if cmd is None:
             allowed = ", ".join(sorted(ALLOWED_DIAGNOSTICS))
-            raise ValueError(f"unsupported diagnostic {diagnostic!r}; allowed: {allowed}")
-        result = await backend.operate(endpoint, cmd, args=params or {})
+            raise ToolError(f"unsupported diagnostic {diagnostic!r}; allowed: {allowed}")
+        try:
+            result = await backend.operate(endpoint, cmd, args=params or {})
+        except (UspError, TimeoutError, ValueError) as exc:
+            raise ToolError(str(exc)) from exc
         return _wrap_response({"endpoint": endpoint, "diagnostic": diagnostic, "result": result}, schema.secret_paths)
 
     @mcp.tool()
     async def validate_changes(endpoint: str, operations: list[dict[str, Any]]) -> dict[str, Any]:
-        """Dry-run a multi-row change via Device.LocalAgent.X_ISPX-CO_Validate() without applying it."""
-        result = await backend.validate_commit(endpoint, operations)
+        """Dry-run a multi-row change via Device.LocalAgent.X_ISPX-CO_Validate() without applying it.
+
+        Operation entries use one of these exact shapes:
+        - {"Set": {"path": "Device.WiFi.Radio.1.Channel", "value": "6"}}
+        - {"Add": {"table": "Device.NAT.PortMapping.", "values": {"Alias": "web"}}}
+        - {"Delete": {"path": "Device.NAT.PortMapping.1."}}
+        - {"RevertOwner": {"path": "Device.WiFi.Radio.1.Channel"}}
+        """
+        _check_operation_shapes(operations)
+        try:
+            result = await backend.validate_commit(endpoint, operations)
+        except (UspError, TimeoutError, ValueError) as exc:
+            raise ToolError(str(exc)) from exc
         payload = {
             "endpoint": endpoint,
             "valid": result.valid,
@@ -250,26 +297,37 @@ def build_server(
         operations: list[dict[str, Any]],
         skip_preflight: bool = False,
     ) -> dict[str, Any]:
-        """Apply configuration changes after policy checks and preflight validation."""
-        check_write_operations(
-            operations,
-            allow_writes=config.allow_writes,
-            allow_admin_paths=config.allow_admin_paths,
-        )
-        if not skip_preflight:
-            check = await backend.validate_commit(endpoint, operations)
-            if not check.valid:
-                return _wrap_response(
-                    {
-                        "endpoint": endpoint,
-                        "applied": False,
-                        "reason": "preflight_failed",
-                        "refusals": [
-                            {"op": r.op, "path": r.path, "reason": r.reason, "why": r.why} for r in check.refusals
-                        ],
-                    },
-                    schema.secret_paths,
-                )
+        """Apply configuration changes after policy checks and preflight validation.
+
+        Operation entries use one of these exact shapes:
+        - {"Set": {"path": "Device.WiFi.Radio.1.Channel", "value": "6"}}
+        - {"Add": {"table": "Device.NAT.PortMapping.", "values": {"Alias": "web"}}}
+        - {"Delete": {"path": "Device.NAT.PortMapping.1."}}
+        - {"RevertOwner": {"path": "Device.WiFi.Radio.1.Channel"}}
+        """
+        _check_operation_shapes(operations)
+        try:
+            check_write_operations(
+                operations,
+                allow_writes=config.allow_writes,
+                allow_admin_paths=config.allow_admin_paths,
+            )
+            if not skip_preflight:
+                check = await backend.validate_commit(endpoint, operations)
+        except (PermissionError, UspError, TimeoutError, ValueError) as exc:
+            raise ToolError(str(exc)) from exc
+        if not skip_preflight and not check.valid:
+            return _wrap_response(
+                {
+                    "endpoint": endpoint,
+                    "applied": False,
+                    "reason": "preflight_failed",
+                    "refusals": [
+                        {"op": r.op, "path": r.path, "reason": r.reason, "why": r.why} for r in check.refusals
+                    ],
+                },
+                schema.secret_paths,
+            )
         actions = _apply_op_to_backend_args(operations)
         results: list[dict[str, Any]] = []
         set_batch: dict[str, dict[str, str]] = {}
