@@ -1,0 +1,5210 @@
+{
+  "data_model": "urn:broadband-forum-org:tr-181-2-18-1-usp",
+  "objects": {
+    "Device.": {
+      "events": {
+        "Boot!": {
+          "fields": [
+            "Cause",
+            "CommandKey",
+            "FirmwareUpdated",
+            "ParameterMap"
+          ]
+        }
+      }
+    },
+    "Device.Bridging.": {
+      "managers": [
+        "network"
+      ],
+      "parameters": {
+        "BridgeNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        }
+      }
+    },
+    "Device.Bridging.Bridge.{i}.": {
+      "creatable": true,
+      "keys": [
+        "Alias"
+      ],
+      "managers": [
+        "network"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Enable": {
+          "default": "true",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "PortNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Down",
+            "Up",
+            "Error",
+            "Disabled",
+            "NotPresent"
+          ],
+          "writable": false
+        },
+        "VLANNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "VLANPortNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.Bridging.Bridge.{i}.Port.{i}.": {
+      "creatable": true,
+      "keys": [
+        "Alias",
+        "Name"
+      ],
+      "managers": [
+        "network"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Enable": {
+          "default": "true",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "LowerLayers": {
+          "link": true,
+          "tables": [
+            "Device.Ethernet.Interface.",
+            "Device.WiFi.SSID."
+          ],
+          "type": "row",
+          "writable": true
+        },
+        "ManagementPort": {
+          "default": "false",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "Name": {
+          "key": true,
+          "max": 16,
+          "type": "text",
+          "writable": false
+        },
+        "PVID": {
+          "default": "1",
+          "link": true,
+          "max": 4094,
+          "min": 1,
+          "type": "int",
+          "writable": true
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Down",
+            "Up",
+            "Error",
+            "Disabled",
+            "NotPresent"
+          ],
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.Bridging.Bridge.{i}.VLAN.{i}.": {
+      "creatable": true,
+      "keys": [
+        "Alias",
+        "VLANID"
+      ],
+      "managers": [
+        "network"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Enable": {
+          "default": "true",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "Name": {
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "VLANID": {
+          "default": "1",
+          "key": true,
+          "link": true,
+          "max": 4094,
+          "min": 1,
+          "type": "int",
+          "writable": true
+        }
+      },
+      "table": true
+    },
+    "Device.Bridging.Bridge.{i}.VLANPort.{i}.": {
+      "creatable": true,
+      "keys": [
+        "Alias",
+        "Port",
+        "VLAN"
+      ],
+      "managers": [
+        "network"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Enable": {
+          "default": "true",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "Port": {
+          "key": true,
+          "link": true,
+          "tables": [
+            "Device.Bridging.Bridge.{i}.Port."
+          ],
+          "type": "row",
+          "writable": true
+        },
+        "Untagged": {
+          "default": "false",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "VLAN": {
+          "key": true,
+          "link": true,
+          "tables": [
+            "Device.Bridging.Bridge.{i}.VLAN."
+          ],
+          "type": "row",
+          "writable": true
+        }
+      },
+      "table": true
+    },
+    "Device.DHCPv4.": {
+      "managers": [
+        "dhcp"
+      ],
+      "parameters": {
+        "ClientNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        }
+      }
+    },
+    "Device.DHCPv4.Client.{i}.": {
+      "creatable": true,
+      "events": {
+        "X_ISPX-CO_Fault!": {
+          "fields": [
+            "Sequence",
+            "FirstTime",
+            "LastTime",
+            "Count",
+            "Severity",
+            "Code",
+            "Detail"
+          ]
+        }
+      },
+      "keys": [
+        "Alias",
+        "Interface"
+      ],
+      "managers": [
+        "dhcp"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "DHCPServer": {
+          "type": "ipv4",
+          "writable": false
+        },
+        "DHCPStatus": {
+          "type": "choice",
+          "values": [
+            "Init",
+            "Selecting",
+            "Requesting",
+            "Bound",
+            "Renewing",
+            "Rebinding"
+          ],
+          "writable": false
+        },
+        "DNSServers": {
+          "max_items": 4,
+          "of": {
+            "type": "ipv4"
+          },
+          "type": "list",
+          "writable": false
+        },
+        "Enable": {
+          "default": "true",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "IPAddress": {
+          "type": "ipv4",
+          "writable": false
+        },
+        "IPRouters": {
+          "max_items": 4,
+          "of": {
+            "type": "ipv4"
+          },
+          "type": "list",
+          "writable": false
+        },
+        "Interface": {
+          "key": true,
+          "link": true,
+          "tables": [
+            "Device.IP.Interface."
+          ],
+          "type": "row",
+          "writable": true
+        },
+        "SentOptionNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "SubnetMask": {
+          "type": "ipv4",
+          "writable": false
+        },
+        "X_ISPX-CO_FaultNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "X_ISPX-CO_LastError": {
+          "max": 64,
+          "type": "text",
+          "writable": false
+        },
+        "X_ISPX-CO_NTPServers": {
+          "max_items": 4,
+          "of": {
+            "type": "ipv4"
+          },
+          "type": "list",
+          "writable": false
+        },
+        "X_ISPX-CO_RefusalCount": {
+          "type": "uint",
+          "writable": false
+        },
+        "X_ISPX-CO_Routes": {
+          "max_items": 16,
+          "of": {
+            "max": 34,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": false
+        },
+        "X_ISPX-CO_TimeoutCount": {
+          "type": "uint",
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.DHCPv4.Client.{i}.SentOption.{i}.": {
+      "creatable": true,
+      "keys": [
+        "Alias",
+        "Tag"
+      ],
+      "managers": [
+        "dhcp"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Enable": {
+          "default": "true",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "Tag": {
+          "default": "60",
+          "key": true,
+          "link": true,
+          "max": 254,
+          "min": 1,
+          "type": "int",
+          "writable": true
+        },
+        "Value": {
+          "link": true,
+          "max": 255,
+          "type": "hex",
+          "writable": true
+        }
+      },
+      "table": true
+    },
+    "Device.DHCPv4.Client.{i}.X_ISPX-CO_Fault.{i}.": {
+      "creatable": false,
+      "keys": [
+        "Sequence"
+      ],
+      "managers": [
+        "dhcp"
+      ],
+      "parameters": {
+        "Code": {
+          "max": 64,
+          "type": "text",
+          "writable": false
+        },
+        "Count": {
+          "type": "uint",
+          "writable": false
+        },
+        "Detail": {
+          "max": 128,
+          "type": "text",
+          "writable": false
+        },
+        "FirstTime": {
+          "type": "datetime",
+          "writable": false
+        },
+        "LastTime": {
+          "type": "datetime",
+          "writable": false
+        },
+        "Sequence": {
+          "key": true,
+          "type": "uint",
+          "writable": false
+        },
+        "Severity": {
+          "type": "choice",
+          "values": [
+            "Info",
+            "Warning",
+            "Error"
+          ],
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.DHCPv4.Server.": {
+      "managers": [
+        "dhcp-server"
+      ],
+      "parameters": {
+        "PoolNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        }
+      }
+    },
+    "Device.DHCPv4.Server.Pool.{i}.": {
+      "creatable": true,
+      "keys": [
+        "Alias"
+      ],
+      "managers": [
+        "dhcp-server"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "ClientNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "DNSServers": {
+          "max_items": 4,
+          "of": {
+            "type": "ipv4"
+          },
+          "type": "list",
+          "writable": true
+        },
+        "DomainName": {
+          "default": "lan",
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Enable": {
+          "default": "true",
+          "type": "bool",
+          "writable": true
+        },
+        "IPRouters": {
+          "max_items": 4,
+          "of": {
+            "type": "ipv4"
+          },
+          "type": "list",
+          "writable": true
+        },
+        "Interface": {
+          "tables": [
+            "Device.IP.Interface."
+          ],
+          "type": "row",
+          "writable": true
+        },
+        "LeaseTime": {
+          "default": "86400",
+          "max": 31536000,
+          "min": 60,
+          "type": "int",
+          "writable": true
+        },
+        "MaxAddress": {
+          "type": "ipv4",
+          "writable": true
+        },
+        "MinAddress": {
+          "type": "ipv4",
+          "writable": true
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Disabled",
+            "Enabled",
+            "Error"
+          ],
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.DHCPv4.Server.Pool.{i}.Client.{i}.": {
+      "creatable": false,
+      "keys": [
+        "Chaddr"
+      ],
+      "managers": [
+        "dhcp-server"
+      ],
+      "parameters": {
+        "Chaddr": {
+          "key": true,
+          "type": "mac",
+          "writable": false
+        },
+        "IPv4AddressNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.DHCPv4.Server.Pool.{i}.Client.{i}.IPv4Address.{i}.": {
+      "creatable": false,
+      "keys": [
+        "IPAddress"
+      ],
+      "managers": [
+        "dhcp-server"
+      ],
+      "parameters": {
+        "IPAddress": {
+          "key": true,
+          "type": "ipv4",
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.DHCPv6.": {
+      "managers": [
+        "dhcp"
+      ],
+      "parameters": {
+        "ClientNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        }
+      }
+    },
+    "Device.DHCPv6.Client.{i}.": {
+      "creatable": true,
+      "events": {
+        "X_ISPX-CO_Fault!": {
+          "fields": [
+            "Sequence",
+            "FirstTime",
+            "LastTime",
+            "Count",
+            "Severity",
+            "Code",
+            "Detail"
+          ]
+        }
+      },
+      "keys": [
+        "Alias",
+        "Interface"
+      ],
+      "managers": [
+        "dhcp"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "DHCPStatus": {
+          "type": "choice",
+          "values": [
+            "Init",
+            "Soliciting",
+            "Requesting",
+            "Confirming",
+            "Bound",
+            "Renewing",
+            "Rebinding"
+          ],
+          "writable": false
+        },
+        "DUID": {
+          "max": 130,
+          "type": "hex",
+          "writable": false
+        },
+        "Enable": {
+          "default": "true",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "Interface": {
+          "key": true,
+          "link": true,
+          "tables": [
+            "Device.IP.Interface."
+          ],
+          "type": "row",
+          "writable": true
+        },
+        "RapidCommit": {
+          "default": "false",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "RequestAddresses": {
+          "default": "true",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "RequestPrefixes": {
+          "default": "true",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "SentOptionNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "X_ISPX-CO_DNSServers": {
+          "max_items": 4,
+          "of": {
+            "type": "ipv6"
+          },
+          "type": "list",
+          "writable": false
+        },
+        "X_ISPX-CO_FaultNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "X_ISPX-CO_LastError": {
+          "max": 64,
+          "type": "text",
+          "writable": false
+        },
+        "X_ISPX-CO_Leases": {
+          "max_items": 8,
+          "of": {
+            "max": 160,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": false
+        },
+        "X_ISPX-CO_NTPServers": {
+          "max_items": 4,
+          "of": {
+            "max": 255,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": false
+        },
+        "X_ISPX-CO_PrefixChangeCount": {
+          "type": "uint",
+          "writable": false
+        },
+        "X_ISPX-CO_PrefixLength": {
+          "default": "56",
+          "link": true,
+          "max": 64,
+          "min": 0,
+          "type": "int",
+          "writable": true
+        },
+        "X_ISPX-CO_RefusalCount": {
+          "type": "uint",
+          "writable": false
+        },
+        "X_ISPX-CO_TimeoutCount": {
+          "type": "uint",
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.DHCPv6.Client.{i}.SentOption.{i}.": {
+      "creatable": true,
+      "keys": [
+        "Alias",
+        "Tag"
+      ],
+      "managers": [
+        "dhcp"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Enable": {
+          "default": "true",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "Tag": {
+          "default": "16",
+          "key": true,
+          "link": true,
+          "max": 65535,
+          "min": 0,
+          "type": "int",
+          "writable": true
+        },
+        "Value": {
+          "link": true,
+          "max": 255,
+          "type": "hex",
+          "writable": true
+        }
+      },
+      "table": true
+    },
+    "Device.DHCPv6.Client.{i}.X_ISPX-CO_Fault.{i}.": {
+      "creatable": false,
+      "keys": [
+        "Sequence"
+      ],
+      "managers": [
+        "dhcp"
+      ],
+      "parameters": {
+        "Code": {
+          "max": 64,
+          "type": "text",
+          "writable": false
+        },
+        "Count": {
+          "type": "uint",
+          "writable": false
+        },
+        "Detail": {
+          "max": 128,
+          "type": "text",
+          "writable": false
+        },
+        "FirstTime": {
+          "type": "datetime",
+          "writable": false
+        },
+        "LastTime": {
+          "type": "datetime",
+          "writable": false
+        },
+        "Sequence": {
+          "key": true,
+          "type": "uint",
+          "writable": false
+        },
+        "Severity": {
+          "type": "choice",
+          "values": [
+            "Info",
+            "Warning",
+            "Error"
+          ],
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.DHCPv6.Server.": {
+      "managers": [
+        "dhcp-server"
+      ],
+      "parameters": {
+        "PoolNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        }
+      }
+    },
+    "Device.DHCPv6.Server.Pool.{i}.": {
+      "creatable": true,
+      "keys": [
+        "Alias"
+      ],
+      "managers": [
+        "dhcp-server"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "ClientNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "Enable": {
+          "default": "true",
+          "type": "bool",
+          "writable": true
+        },
+        "IANAEnable": {
+          "default": "false",
+          "type": "bool",
+          "writable": true
+        },
+        "IAPDEnable": {
+          "default": "true",
+          "type": "bool",
+          "writable": true
+        },
+        "Interface": {
+          "tables": [
+            "Device.IP.Interface."
+          ],
+          "type": "row",
+          "writable": true
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Disabled",
+            "Enabled",
+            "Error"
+          ],
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.DHCPv6.Server.Pool.{i}.Client.{i}.": {
+      "creatable": false,
+      "keys": [
+        "SourceAddress"
+      ],
+      "managers": [
+        "dhcp-server"
+      ],
+      "parameters": {
+        "Active": {
+          "type": "bool",
+          "writable": false
+        },
+        "IPv6AddressNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "IPv6PrefixNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "SourceAddress": {
+          "key": true,
+          "type": "ipv6",
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.DHCPv6.Server.Pool.{i}.Client.{i}.IPv6Address.{i}.": {
+      "creatable": false,
+      "keys": [
+        "IPAddress"
+      ],
+      "managers": [
+        "dhcp-server"
+      ],
+      "parameters": {
+        "IPAddress": {
+          "key": true,
+          "type": "ipv6",
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.DHCPv6.Server.Pool.{i}.Client.{i}.IPv6Prefix.{i}.": {
+      "creatable": false,
+      "keys": [
+        "Prefix"
+      ],
+      "managers": [
+        "dhcp-server"
+      ],
+      "parameters": {
+        "Prefix": {
+          "key": true,
+          "max": 43,
+          "type": "text",
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.DNS.Client.": {
+      "managers": [
+        "dhcp-server"
+      ],
+      "parameters": {
+        "Enable": {
+          "default": "true",
+          "type": "bool",
+          "writable": true
+        },
+        "ServerNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Disabled",
+            "Enabled",
+            "Error"
+          ],
+          "writable": false
+        }
+      }
+    },
+    "Device.DNS.Client.Server.{i}.": {
+      "creatable": false,
+      "keys": [
+        "DNSServer"
+      ],
+      "managers": [
+        "dhcp-server"
+      ],
+      "parameters": {
+        "DNSServer": {
+          "key": true,
+          "max": 64,
+          "type": "text",
+          "writable": false
+        },
+        "Enable": {
+          "type": "bool",
+          "writable": false
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Disabled",
+            "Enabled",
+            "Error"
+          ],
+          "writable": false
+        },
+        "Type": {
+          "type": "choice",
+          "values": [
+            "Static",
+            "DHCPv4",
+            "DHCPv6",
+            "IPCP"
+          ],
+          "writable": false
+        },
+        "X_ISPX-CO_FailureCount": {
+          "type": "uint",
+          "writable": false
+        },
+        "X_ISPX-CO_LastError": {
+          "max": 64,
+          "type": "text",
+          "writable": false
+        },
+        "X_ISPX-CO_TimeoutCount": {
+          "type": "uint",
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.DNS.Diagnostics.": {
+      "commands": {
+        "NSLookupDiagnostics()": {
+          "input": [
+            "Interface",
+            "HostName",
+            "DNSServer",
+            "Timeout",
+            "NumberOfRepetitions"
+          ],
+          "output": [
+            "Status",
+            "SuccessCount",
+            "Result.{i}.Status",
+            "Result.{i}.AnswerType",
+            "Result.{i}.HostNameReturned",
+            "Result.{i}.IPAddresses",
+            "Result.{i}.DNSServerIP",
+            "Result.{i}.ResponseTime"
+          ]
+        }
+      },
+      "managers": [
+        "diag"
+      ]
+    },
+    "Device.DNS.RebindProtection.": {
+      "managers": [
+        "dhcp-server"
+      ],
+      "parameters": {
+        "DomainExceptions": {
+          "max_items": 32,
+          "of": {
+            "max": 256,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": true
+        },
+        "Enable": {
+          "default": "true",
+          "type": "bool",
+          "writable": true
+        },
+        "IPExceptions": {
+          "max_items": 32,
+          "of": {
+            "max": 256,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": true
+        }
+      }
+    },
+    "Device.DNS.Relay.": {
+      "events": {
+        "X_ISPX-CO_Fault!": {
+          "fields": [
+            "Sequence",
+            "FirstTime",
+            "LastTime",
+            "Count",
+            "Severity",
+            "Code",
+            "Detail"
+          ]
+        }
+      },
+      "managers": [
+        "dhcp-server"
+      ],
+      "parameters": {
+        "Enable": {
+          "default": "true",
+          "type": "bool",
+          "writable": true
+        },
+        "ForwardingNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Disabled",
+            "Enabled",
+            "Error"
+          ],
+          "writable": false
+        },
+        "X_ISPX-CO_DroppedCount": {
+          "type": "uint",
+          "writable": false
+        },
+        "X_ISPX-CO_FaultNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "X_ISPX-CO_QueryCount": {
+          "type": "uint",
+          "writable": false
+        },
+        "X_ISPX-CO_RebindBlockedCount": {
+          "type": "uint",
+          "writable": false
+        },
+        "X_ISPX-CO_TimeoutCount": {
+          "type": "uint",
+          "writable": false
+        },
+        "X_ISPX-CO_UpstreamFailureCount": {
+          "type": "uint",
+          "writable": false
+        }
+      }
+    },
+    "Device.DNS.Relay.Forwarding.{i}.": {
+      "creatable": true,
+      "keys": [
+        "Alias"
+      ],
+      "managers": [
+        "dhcp-server"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "DNSServer": {
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Enable": {
+          "default": "true",
+          "type": "bool",
+          "writable": true
+        },
+        "Interface": {
+          "tables": [
+            "Device.IP.Interface."
+          ],
+          "type": "row",
+          "writable": true
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Disabled",
+            "Enabled",
+            "Error"
+          ],
+          "writable": false
+        },
+        "Type": {
+          "type": "choice",
+          "values": [
+            "Static",
+            "DHCPv4",
+            "DHCPv6",
+            "IPCP"
+          ],
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.DNS.Relay.X_ISPX-CO_Fault.{i}.": {
+      "creatable": false,
+      "keys": [
+        "Sequence"
+      ],
+      "managers": [
+        "dhcp-server"
+      ],
+      "parameters": {
+        "Code": {
+          "max": 64,
+          "type": "text",
+          "writable": false
+        },
+        "Count": {
+          "type": "uint",
+          "writable": false
+        },
+        "Detail": {
+          "max": 128,
+          "type": "text",
+          "writable": false
+        },
+        "FirstTime": {
+          "type": "datetime",
+          "writable": false
+        },
+        "LastTime": {
+          "type": "datetime",
+          "writable": false
+        },
+        "Sequence": {
+          "key": true,
+          "type": "uint",
+          "writable": false
+        },
+        "Severity": {
+          "type": "choice",
+          "values": [
+            "Info",
+            "Warning",
+            "Error"
+          ],
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.DeviceInfo.": {
+      "checks": true,
+      "managers": [
+        "device",
+        "diag",
+        "proof"
+      ],
+      "parameters": {
+        "ActiveFirmwareImage": {
+          "max": 64,
+          "type": "text",
+          "writable": false
+        },
+        "BootFirmwareImage": {
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "FirmwareImageNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "FriendlyName": {
+          "max": 32,
+          "type": "text",
+          "writable": true
+        },
+        "HardwareVersion": {
+          "max": 64,
+          "type": "text",
+          "writable": false
+        },
+        "Manufacturer": {
+          "max": 64,
+          "type": "text",
+          "writable": false
+        },
+        "ManufacturerOUI": {
+          "max": 6,
+          "type": "text",
+          "writable": false
+        },
+        "ModelName": {
+          "max": 64,
+          "type": "text",
+          "writable": false
+        },
+        "ProductClass": {
+          "max": 64,
+          "type": "text",
+          "writable": false
+        },
+        "ProvisioningCode": {
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "SerialNumber": {
+          "max": 64,
+          "type": "text",
+          "writable": false
+        },
+        "SoftwareVersion": {
+          "max": 64,
+          "type": "text",
+          "writable": false
+        },
+        "UpTime": {
+          "type": "uint",
+          "writable": false
+        },
+        "VendorLogFileNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "X_ISPX-CO_ImageKeyNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        }
+      }
+    },
+    "Device.DeviceInfo.FirmwareImage.{i}.": {
+      "checks": true,
+      "commands": {
+        "Activate()": {
+          "input": [
+            "TimeWindow.{i}.Start",
+            "TimeWindow.{i}.End",
+            "TimeWindow.{i}.Mode",
+            "TimeWindow.{i}.UserMessage",
+            "TimeWindow.{i}.MaxRetries"
+          ],
+          "output": []
+        },
+        "Download()": {
+          "input": [
+            "URL",
+            "AutoActivate",
+            "Username",
+            "Password",
+            "FileSize",
+            "CheckSumAlgorithm",
+            "CheckSum"
+          ],
+          "output": []
+        }
+      },
+      "creatable": false,
+      "keys": [
+        "Alias"
+      ],
+      "managers": [
+        "proof"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "max": 64,
+          "type": "text",
+          "writable": false
+        },
+        "Available": {
+          "type": "bool",
+          "writable": false
+        },
+        "BootFailureLog": {
+          "max": 256,
+          "type": "text",
+          "writable": false
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "NoImage",
+            "Active",
+            "Downloading",
+            "Validating",
+            "Available",
+            "DownloadFailed",
+            "ValidationFailed",
+            "InstallationFailed",
+            "ActivationFailed"
+          ],
+          "writable": false
+        },
+        "Version": {
+          "max": 32,
+          "type": "text",
+          "writable": false
+        },
+        "X_ISPX-CO_Made": {
+          "type": "ulong",
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.DeviceInfo.MemoryStatus.": {
+      "managers": [
+        "device"
+      ],
+      "parameters": {
+        "Free": {
+          "type": "uint",
+          "writable": false
+        },
+        "Total": {
+          "type": "uint",
+          "writable": false
+        }
+      }
+    },
+    "Device.DeviceInfo.VendorLogFile.{i}.": {
+      "commands": {
+        "Upload()": {
+          "input": [
+            "URL",
+            "Username",
+            "Password",
+            "CABundle"
+          ],
+          "output": []
+        }
+      },
+      "creatable": false,
+      "keys": [
+        "Alias"
+      ],
+      "managers": [
+        "diag"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "max": 64,
+          "type": "text",
+          "writable": false
+        },
+        "MaximumSize": {
+          "type": "uint",
+          "writable": false
+        },
+        "Name": {
+          "max": 64,
+          "type": "text",
+          "writable": false
+        },
+        "Persistent": {
+          "type": "bool",
+          "writable": false
+        },
+        "X_ISPX-CO_Content": {
+          "max": 16384,
+          "type": "text",
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.DeviceInfo.X_ISPX-CO_ImageKey.{i}.": {
+      "checks": true,
+      "creatable": true,
+      "keys": [
+        "Key"
+      ],
+      "managers": [
+        "proof"
+      ],
+      "parameters": {
+        "Alias": {
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Enable": {
+          "default": "true",
+          "type": "bool",
+          "writable": true
+        },
+        "Key": {
+          "key": true,
+          "max": 128,
+          "type": "text",
+          "writable": true
+        }
+      },
+      "table": true
+    },
+    "Device.Ethernet.": {
+      "managers": [
+        "network"
+      ],
+      "parameters": {
+        "InterfaceNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "VLANTerminationNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        }
+      }
+    },
+    "Device.Ethernet.Interface.{i}.": {
+      "creatable": false,
+      "hardware": true,
+      "keys": [
+        "Alias",
+        "Name"
+      ],
+      "managers": [
+        "network"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "link": true,
+          "max": 64,
+          "type": "place",
+          "writable": true
+        },
+        "MACAddress": {
+          "max": 17,
+          "type": "text",
+          "writable": false
+        },
+        "Name": {
+          "key": true,
+          "max": 16,
+          "type": "text",
+          "writable": false
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Down",
+            "Up",
+            "Error",
+            "Disabled",
+            "NotPresent"
+          ],
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.Ethernet.Interface.{i}.Stats.": {
+      "managers": [
+        "network"
+      ],
+      "parameters": {
+        "BytesReceived": {
+          "type": "ulong",
+          "writable": false
+        },
+        "BytesSent": {
+          "type": "ulong",
+          "writable": false
+        },
+        "DiscardPacketsReceived": {
+          "type": "ulong",
+          "writable": false
+        },
+        "DiscardPacketsSent": {
+          "type": "ulong",
+          "writable": false
+        },
+        "ErrorsReceived": {
+          "type": "ulong",
+          "writable": false
+        },
+        "ErrorsSent": {
+          "type": "ulong",
+          "writable": false
+        },
+        "PacketsReceived": {
+          "type": "ulong",
+          "writable": false
+        },
+        "PacketsSent": {
+          "type": "ulong",
+          "writable": false
+        }
+      }
+    },
+    "Device.Ethernet.VLANTermination.{i}.": {
+      "creatable": true,
+      "keys": [
+        "Alias",
+        "Name"
+      ],
+      "managers": [
+        "network"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Enable": {
+          "default": "true",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "LowerLayers": {
+          "link": true,
+          "tables": [
+            "Device.Ethernet.Interface.",
+            "Device.Bridging.Bridge.{i}.Port."
+          ],
+          "type": "row",
+          "writable": true
+        },
+        "Name": {
+          "key": true,
+          "max": 16,
+          "type": "text",
+          "writable": false
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Down",
+            "Up",
+            "Error",
+            "Disabled",
+            "NotPresent"
+          ],
+          "writable": false
+        },
+        "VLANID": {
+          "default": "1",
+          "link": true,
+          "max": 4094,
+          "min": 1,
+          "type": "int",
+          "writable": true
+        }
+      },
+      "table": true
+    },
+    "Device.Firewall.": {
+      "managers": [
+        "firewall"
+      ],
+      "parameters": {
+        "Enable": {
+          "type": "bool",
+          "writable": false
+        },
+        "PinholeNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "PolicyNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        }
+      }
+    },
+    "Device.Firewall.Pinhole.{i}.": {
+      "creatable": true,
+      "keys": [
+        "Alias"
+      ],
+      "managers": [
+        "firewall"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Description": {
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "DestIP": {
+          "link": true,
+          "type": "ipv6",
+          "writable": true
+        },
+        "DestMACAddress": {
+          "link": true,
+          "type": "mac",
+          "writable": true
+        },
+        "DestPort": {
+          "default": "-1",
+          "link": true,
+          "max": 65535,
+          "min": -1,
+          "type": "int",
+          "writable": true
+        },
+        "DestPortRangeMax": {
+          "default": "-1",
+          "link": true,
+          "max": 65535,
+          "min": -1,
+          "type": "int",
+          "writable": true
+        },
+        "Enable": {
+          "default": "true",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "Interface": {
+          "link": true,
+          "tables": [
+            "Device.IP.Interface."
+          ],
+          "type": "row",
+          "writable": true
+        },
+        "Protocol": {
+          "default": "-1",
+          "link": true,
+          "max_items": 8,
+          "of": {
+            "max": 255,
+            "min": -1,
+            "type": "int"
+          },
+          "type": "list",
+          "writable": true
+        },
+        "SourcePort": {
+          "default": "-1",
+          "link": true,
+          "max": 65535,
+          "min": -1,
+          "type": "int",
+          "writable": true
+        },
+        "SourcePortRangeMax": {
+          "default": "-1",
+          "link": true,
+          "max": 65535,
+          "min": -1,
+          "type": "int",
+          "writable": true
+        },
+        "SourcePrefixes": {
+          "link": true,
+          "max_items": 16,
+          "of": {
+            "max": 43,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": true
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Disabled",
+            "Enabled",
+            "Inactive",
+            "Error_Misconfigured",
+            "Error"
+          ],
+          "writable": false
+        },
+        "X_ISPX-CO_Reason": {
+          "max": 64,
+          "type": "text",
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.Firewall.Policy.{i}.": {
+      "creatable": true,
+      "keys": [
+        "Alias"
+      ],
+      "managers": [
+        "firewall"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "DestinationInterface": {
+          "link": true,
+          "tables": [
+            "Device.IP.Interface."
+          ],
+          "type": "row",
+          "writable": true
+        },
+        "Enable": {
+          "default": "true",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "SourceInterface": {
+          "link": true,
+          "tables": [
+            "Device.IP.Interface."
+          ],
+          "type": "row",
+          "writable": true
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Disabled",
+            "Enabled",
+            "Error"
+          ],
+          "writable": false
+        },
+        "TargetChain": {
+          "default": "Drop",
+          "link": true,
+          "type": "choice",
+          "values": [
+            "Drop",
+            "Accept"
+          ],
+          "writable": true
+        }
+      },
+      "table": true
+    },
+    "Device.IP.": {
+      "managers": [
+        "network"
+      ],
+      "parameters": {
+        "InterfaceNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        }
+      }
+    },
+    "Device.IP.Diagnostics.": {
+      "commands": {
+        "DownloadDiagnostics()": {
+          "input": [
+            "Interface",
+            "DownloadURL",
+            "DSCP",
+            "ProtocolVersion",
+            "NumberOfConnections",
+            "TimeBasedTestDuration"
+          ],
+          "longest": 300,
+          "output": [
+            "Status",
+            "IPAddressUsed",
+            "ROMTime",
+            "BOMTime",
+            "EOMTime",
+            "TCPOpenRequestTime",
+            "TCPOpenResponseTime",
+            "TestBytesReceived",
+            "TotalBytesReceived",
+            "TotalBytesSent"
+          ]
+        },
+        "IPPing()": {
+          "input": [
+            "Interface",
+            "ProtocolVersion",
+            "Host",
+            "NumberOfRepetitions",
+            "Timeout",
+            "DataBlockSize",
+            "DSCP"
+          ],
+          "output": [
+            "Status",
+            "IPAddressUsed",
+            "SuccessCount",
+            "FailureCount",
+            "AverageResponseTime",
+            "MinimumResponseTime",
+            "MaximumResponseTime",
+            "AverageResponseTimeDetailed",
+            "MinimumResponseTimeDetailed",
+            "MaximumResponseTimeDetailed"
+          ]
+        },
+        "TraceRoute()": {
+          "input": [
+            "Interface",
+            "ProtocolVersion",
+            "Host",
+            "NumberOfTries",
+            "Timeout",
+            "DataBlockSize",
+            "DSCP",
+            "MaxHopCount"
+          ],
+          "output": [
+            "Status",
+            "IPAddressUsed",
+            "ResponseTime",
+            "RouteHops.{i}.Host",
+            "RouteHops.{i}.HostAddress",
+            "RouteHops.{i}.ErrorCode",
+            "RouteHops.{i}.RTTimes"
+          ]
+        },
+        "UploadDiagnostics()": {
+          "input": [
+            "Interface",
+            "UploadURL",
+            "DSCP",
+            "TestFileLength",
+            "ProtocolVersion",
+            "NumberOfConnections",
+            "TimeBasedTestDuration"
+          ],
+          "longest": 300,
+          "output": [
+            "Status",
+            "IPAddressUsed",
+            "ROMTime",
+            "BOMTime",
+            "EOMTime",
+            "TCPOpenRequestTime",
+            "TCPOpenResponseTime",
+            "TestBytesSent",
+            "TotalBytesReceived",
+            "TotalBytesSent"
+          ]
+        }
+      },
+      "managers": [
+        "diag"
+      ],
+      "parameters": {
+        "DownloadDiagnosticsMaxConnections": {
+          "type": "uint",
+          "writable": false
+        },
+        "DownloadTransports": {
+          "max": 32,
+          "type": "text",
+          "writable": false
+        },
+        "IPv4DownloadDiagnosticsSupported": {
+          "type": "bool",
+          "writable": false
+        },
+        "IPv4PingSupported": {
+          "type": "bool",
+          "writable": false
+        },
+        "IPv4TraceRouteSupported": {
+          "type": "bool",
+          "writable": false
+        },
+        "IPv4UploadDiagnosticsSupported": {
+          "type": "bool",
+          "writable": false
+        },
+        "IPv6DownloadDiagnosticsSupported": {
+          "type": "bool",
+          "writable": false
+        },
+        "IPv6PingSupported": {
+          "type": "bool",
+          "writable": false
+        },
+        "IPv6TraceRouteSupported": {
+          "type": "bool",
+          "writable": false
+        },
+        "IPv6UploadDiagnosticsSupported": {
+          "type": "bool",
+          "writable": false
+        },
+        "UploadDiagnosticsMaxConnections": {
+          "type": "uint",
+          "writable": false
+        },
+        "UploadTransports": {
+          "max": 32,
+          "type": "text",
+          "writable": false
+        }
+      }
+    },
+    "Device.IP.Interface.{i}.": {
+      "creatable": true,
+      "keys": [
+        "Alias",
+        "Name"
+      ],
+      "managers": [
+        "network"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Enable": {
+          "default": "true",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "IPv4AddressNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "IPv6AddressNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "IPv6PrefixNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "LowerLayers": {
+          "link": true,
+          "tables": [
+            "Device.Ethernet.Interface.",
+            "Device.Ethernet.VLANTermination.",
+            "Device.Bridging.Bridge.{i}.Port.",
+            "Device.PPP.Interface.",
+            "Device.SoftwareModules.ExecutionUnit."
+          ],
+          "type": "row",
+          "writable": true
+        },
+        "Name": {
+          "key": true,
+          "max": 16,
+          "type": "text",
+          "writable": false
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Down",
+            "Up",
+            "Error",
+            "Disabled",
+            "NotPresent"
+          ],
+          "writable": false
+        },
+        "X_ISPX-CO_IPv6Router": {
+          "type": "ipv6",
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.IP.Interface.{i}.IPv4Address.{i}.": {
+      "creatable": true,
+      "keys": [
+        "Alias",
+        "IPAddress",
+        "SubnetMask"
+      ],
+      "managers": [
+        "network"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Enable": {
+          "default": "true",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "IPAddress": {
+          "key": true,
+          "link": true,
+          "type": "ipv4",
+          "writable": true
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Down",
+            "Up",
+            "Error",
+            "Disabled",
+            "NotPresent"
+          ],
+          "writable": false
+        },
+        "SubnetMask": {
+          "key": true,
+          "link": true,
+          "type": "ipv4",
+          "writable": true
+        }
+      },
+      "table": true
+    },
+    "Device.IP.Interface.{i}.IPv6Address.{i}.": {
+      "creatable": false,
+      "keys": [
+        "IPAddress"
+      ],
+      "managers": [
+        "network"
+      ],
+      "parameters": {
+        "IPAddress": {
+          "key": true,
+          "type": "ipv6",
+          "writable": false
+        },
+        "IPAddressStatus": {
+          "type": "choice",
+          "values": [
+            "Preferred",
+            "Deprecated",
+            "Tentative",
+            "Duplicate"
+          ],
+          "writable": false
+        },
+        "Origin": {
+          "type": "choice",
+          "values": [
+            "AutoConfigured",
+            "DHCPv6",
+            "WellKnown",
+            "Static"
+          ],
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.IP.Interface.{i}.IPv6Prefix.{i}.": {
+      "creatable": false,
+      "keys": [
+        "Prefix"
+      ],
+      "managers": [
+        "network"
+      ],
+      "parameters": {
+        "Origin": {
+          "type": "choice",
+          "values": [
+            "PrefixDelegation",
+            "Child"
+          ],
+          "writable": false
+        },
+        "Prefix": {
+          "key": true,
+          "max": 43,
+          "type": "text",
+          "writable": false
+        },
+        "X_ISPX-CO_Excluded": {
+          "max": 43,
+          "type": "text",
+          "writable": false
+        },
+        "X_ISPX-CO_PreferredUntil": {
+          "type": "ulong",
+          "writable": false
+        },
+        "X_ISPX-CO_ValidUntil": {
+          "type": "ulong",
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.LEDs.": {
+      "managers": [
+        "led"
+      ],
+      "parameters": {
+        "BrightnessLimiter": {
+          "default": "100",
+          "max": 100,
+          "min": 0,
+          "type": "int",
+          "writable": true
+        },
+        "LEDNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        }
+      }
+    },
+    "Device.LEDs.LED.{i}.": {
+      "creatable": false,
+      "hardware": true,
+      "keys": [
+        "Alias"
+      ],
+      "managers": [
+        "led"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "max": 64,
+          "type": "place",
+          "writable": true
+        },
+        "BrightnessLimiter": {
+          "default": "100",
+          "max": 100,
+          "min": 0,
+          "type": "int",
+          "writable": true
+        },
+        "ControllingPeripheral": {
+          "max": 64,
+          "type": "text",
+          "writable": false
+        },
+        "CycleElementNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "CyclePeriodRepetitions": {
+          "default": "0",
+          "max": 2147483647,
+          "min": -1,
+          "type": "int",
+          "writable": true
+        },
+        "Enable": {
+          "default": "true",
+          "type": "bool",
+          "writable": true
+        },
+        "Location": {
+          "type": "choice",
+          "values": [
+            "Front",
+            "Back",
+            "Left",
+            "Right",
+            "Top",
+            "Bottom"
+          ],
+          "writable": false
+        },
+        "MaxBrightness": {
+          "type": "uint",
+          "writable": false
+        },
+        "Name": {
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Reason": {
+          "max": 255,
+          "type": "text",
+          "writable": false
+        },
+        "RelativeXPosition": {
+          "type": "uint",
+          "writable": false
+        },
+        "RelativeYPosition": {
+          "type": "uint",
+          "writable": false
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Disabled",
+            "InUse",
+            "Controlled",
+            "Error"
+          ],
+          "writable": false
+        },
+        "X_ISPX-CO_Trigger": {
+          "max": 64,
+          "type": "text",
+          "writable": true
+        }
+      },
+      "table": true
+    },
+    "Device.LEDs.LED.{i}.CurrentCycleElement.": {
+      "managers": [
+        "led"
+      ],
+      "parameters": {
+        "Color": {
+          "max": 3,
+          "type": "hex",
+          "writable": false
+        },
+        "CycleElementReference": {
+          "max": 256,
+          "type": "text",
+          "writable": false
+        },
+        "Duration": {
+          "type": "uint",
+          "writable": false
+        }
+      }
+    },
+    "Device.LEDs.LED.{i}.CycleElement.{i}.": {
+      "creatable": true,
+      "keys": [
+        "Alias"
+      ],
+      "managers": [
+        "led"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Brightness": {
+          "default": "100",
+          "max": 100,
+          "min": 0,
+          "type": "int",
+          "writable": true
+        },
+        "Color": {
+          "default": "ffffff",
+          "max": 3,
+          "type": "hex",
+          "writable": true
+        },
+        "Duration": {
+          "default": "500",
+          "type": "uint",
+          "writable": true
+        },
+        "Enable": {
+          "default": "true",
+          "type": "bool",
+          "writable": true
+        },
+        "FadeInterval": {
+          "default": "0",
+          "type": "uint",
+          "writable": true
+        },
+        "Order": {
+          "default": "1",
+          "max": 2147483647,
+          "min": 1,
+          "type": "int",
+          "writable": true
+        }
+      },
+      "table": true
+    },
+    "Device.LocalAgent.": {
+      "commands": {
+        "X_ISPX-CO_ReplayEvents()": {
+          "input": [
+            "Since",
+            "Until",
+            "ReferenceList"
+          ],
+          "output": [
+            "BufferStart",
+            "EventCount",
+            "Truncated",
+            "Events"
+          ]
+        },
+        "X_ISPX-CO_Validate()": {
+          "input": [
+            "Operations"
+          ],
+          "output": [
+            "Valid",
+            "Managers",
+            "ReachabilityTrial",
+            "Refusals.{i}.Op",
+            "Refusals.{i}.Path",
+            "Refusals.{i}.Reason",
+            "Refusals.{i}.Why"
+          ]
+        }
+      },
+      "events": {
+        "X_ISPX-CO_ChangeUndone!": {
+          "fields": [
+            "Paths"
+          ]
+        }
+      },
+      "managers": [
+        "usp"
+      ],
+      "parameters": {
+        "ControllerNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "EndpointID": {
+          "max": 64,
+          "type": "text",
+          "writable": false
+        },
+        "RequestNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "SubscriptionNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        }
+      }
+    },
+    "Device.LocalAgent.Controller.{i}.": {
+      "creatable": true,
+      "keys": [
+        "Alias",
+        "EndpointID"
+      ],
+      "managers": [
+        "usp"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "AssignedRole": {
+          "link": true,
+          "max_items": 8,
+          "of": {
+            "tables": [
+              "Device.LocalAgent.ControllerTrust.Role."
+            ],
+            "type": "row"
+          },
+          "type": "list",
+          "writable": true
+        },
+        "Enable": {
+          "default": "true",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "EndpointID": {
+          "key": true,
+          "link": true,
+          "max": 256,
+          "type": "text",
+          "writable": true
+        },
+        "MTPNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.LocalAgent.Controller.{i}.MTP.{i}.": {
+      "creatable": true,
+      "keys": [
+        "Alias",
+        "Protocol"
+      ],
+      "managers": [
+        "usp"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Enable": {
+          "default": "true",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "Protocol": {
+          "default": "MQTT",
+          "key": true,
+          "link": true,
+          "type": "choice",
+          "values": [
+            "MQTT",
+            "UDS"
+          ],
+          "writable": true
+        }
+      },
+      "table": true
+    },
+    "Device.LocalAgent.Controller.{i}.MTP.{i}.MQTT.": {
+      "managers": [
+        "usp"
+      ],
+      "parameters": {
+        "Reference": {
+          "link": true,
+          "tables": [
+            "Device.MQTT.Client."
+          ],
+          "type": "row",
+          "writable": true
+        },
+        "Topic": {
+          "link": true,
+          "max": 256,
+          "type": "text",
+          "writable": true
+        }
+      }
+    },
+    "Device.LocalAgent.ControllerTrust.": {
+      "managers": [
+        "usp"
+      ],
+      "parameters": {
+        "RoleNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        }
+      }
+    },
+    "Device.LocalAgent.ControllerTrust.Role.{i}.": {
+      "creatable": true,
+      "keys": [
+        "Alias",
+        "Name"
+      ],
+      "managers": [
+        "usp"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Enable": {
+          "default": "false",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "Name": {
+          "key": true,
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "PermissionNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "X_ISPX-CO_InspectsHome": {
+          "default": "false",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        }
+      },
+      "table": true
+    },
+    "Device.LocalAgent.ControllerTrust.Role.{i}.Permission.{i}.": {
+      "creatable": true,
+      "keys": [
+        "Alias",
+        "Order"
+      ],
+      "managers": [
+        "usp"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "CommandEvent": {
+          "default": "----",
+          "link": true,
+          "max": 4,
+          "type": "text",
+          "writable": true
+        },
+        "Enable": {
+          "default": "false",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "InstantiatedObj": {
+          "default": "----",
+          "link": true,
+          "max": 4,
+          "type": "text",
+          "writable": true
+        },
+        "Obj": {
+          "default": "----",
+          "link": true,
+          "max": 4,
+          "type": "text",
+          "writable": true
+        },
+        "Order": {
+          "default": "0",
+          "key": true,
+          "link": true,
+          "type": "uint",
+          "writable": true
+        },
+        "Param": {
+          "default": "----",
+          "link": true,
+          "max": 4,
+          "type": "text",
+          "writable": true
+        },
+        "Targets": {
+          "link": true,
+          "max_items": 32,
+          "of": {
+            "max": 256,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": true
+        }
+      },
+      "table": true
+    },
+    "Device.LocalAgent.Request.{i}.": {
+      "creatable": false,
+      "keys": [
+        "Alias"
+      ],
+      "managers": [
+        "usp"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "max": 64,
+          "type": "text",
+          "writable": false
+        },
+        "Command": {
+          "max": 256,
+          "type": "text",
+          "writable": false
+        },
+        "CommandKey": {
+          "max": 256,
+          "type": "text",
+          "writable": false
+        },
+        "Originator": {
+          "max": 256,
+          "type": "text",
+          "writable": false
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Requested",
+            "Active",
+            "Success",
+            "Error"
+          ],
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.LocalAgent.Subscription.{i}.": {
+      "creatable": true,
+      "keys": [
+        "Alias",
+        "ID",
+        "Recipient"
+      ],
+      "managers": [
+        "usp"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Enable": {
+          "default": "false",
+          "type": "bool",
+          "writable": true
+        },
+        "ID": {
+          "key": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "NotifRetry": {
+          "default": "false",
+          "type": "bool",
+          "writable": true
+        },
+        "NotifType": {
+          "max": 32,
+          "type": "text",
+          "writable": true
+        },
+        "Persistent": {
+          "default": "false",
+          "type": "bool",
+          "writable": true
+        },
+        "Recipient": {
+          "default": "Device.LocalAgent.Controller.1",
+          "key": true,
+          "max": 256,
+          "type": "text",
+          "writable": true
+        },
+        "ReferenceList": {
+          "max": 16384,
+          "type": "text",
+          "writable": true
+        },
+        "TimeToLive": {
+          "default": "0",
+          "type": "uint",
+          "writable": true
+        }
+      },
+      "table": true
+    },
+    "Device.MQTT.": {
+      "managers": [
+        "usp"
+      ],
+      "parameters": {
+        "ClientNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        }
+      }
+    },
+    "Device.MQTT.Client.{i}.": {
+      "creatable": true,
+      "keys": [
+        "Alias"
+      ],
+      "managers": [
+        "usp"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "BrokerAddress": {
+          "link": true,
+          "max": 256,
+          "type": "text",
+          "writable": true
+        },
+        "BrokerPort": {
+          "default": "1883",
+          "link": true,
+          "max": 65535,
+          "min": 1,
+          "type": "int",
+          "writable": true
+        },
+        "ClientID": {
+          "link": true,
+          "max": 256,
+          "type": "text",
+          "writable": true
+        },
+        "Enable": {
+          "default": "true",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "Password": {
+          "link": true,
+          "max": 256,
+          "type": "secret",
+          "writable": true
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Disabled",
+            "Connecting",
+            "Connected",
+            "Error_Misconfigured",
+            "Error_BrokerUnreachable"
+          ],
+          "writable": false
+        },
+        "TransportProtocol": {
+          "default": "TCP/IP",
+          "link": true,
+          "type": "choice",
+          "values": [
+            "TCP/IP",
+            "TLS"
+          ],
+          "writable": true
+        },
+        "Username": {
+          "link": true,
+          "max": 256,
+          "type": "text",
+          "writable": true
+        }
+      },
+      "table": true
+    },
+    "Device.NAT.": {
+      "managers": [
+        "firewall"
+      ],
+      "parameters": {
+        "InterfaceSettingNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "PortMappingNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        }
+      }
+    },
+    "Device.NAT.InterfaceSetting.{i}.": {
+      "creatable": true,
+      "keys": [
+        "Alias",
+        "Interface"
+      ],
+      "managers": [
+        "firewall"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Enable": {
+          "default": "true",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "Interface": {
+          "key": true,
+          "link": true,
+          "tables": [
+            "Device.IP.Interface."
+          ],
+          "type": "row",
+          "writable": true
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Disabled",
+            "Enabled",
+            "Error"
+          ],
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.NAT.PortMapping.{i}.": {
+      "creatable": true,
+      "keys": [
+        "Alias"
+      ],
+      "managers": [
+        "firewall"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "AllInterfaces": {
+          "default": "false",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "Description": {
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Enable": {
+          "default": "true",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "ExternalPort": {
+          "default": "0",
+          "link": true,
+          "max": 65535,
+          "min": 0,
+          "type": "int",
+          "writable": true
+        },
+        "ExternalPortEndRange": {
+          "default": "0",
+          "link": true,
+          "max": 65535,
+          "min": 0,
+          "type": "int",
+          "writable": true
+        },
+        "Interface": {
+          "link": true,
+          "tables": [
+            "Device.IP.Interface."
+          ],
+          "type": "row",
+          "writable": true
+        },
+        "InternalClient": {
+          "link": true,
+          "type": "ipv4",
+          "writable": true
+        },
+        "InternalPort": {
+          "default": "0",
+          "link": true,
+          "max": 65535,
+          "min": 0,
+          "type": "int",
+          "writable": true
+        },
+        "Protocol": {
+          "default": "TCP",
+          "link": true,
+          "type": "choice",
+          "values": [
+            "TCP",
+            "UDP"
+          ],
+          "writable": true
+        },
+        "RemoteHost": {
+          "link": true,
+          "type": "ipv4",
+          "writable": true
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Disabled",
+            "Enabled",
+            "Inactive",
+            "Error_Misconfigured",
+            "Error"
+          ],
+          "writable": false
+        },
+        "X_ISPX-CO_Reason": {
+          "max": 64,
+          "type": "text",
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.PPP.": {
+      "managers": [
+        "ppp"
+      ],
+      "parameters": {
+        "InterfaceNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        }
+      }
+    },
+    "Device.PPP.Interface.{i}.": {
+      "creatable": true,
+      "events": {
+        "X_ISPX-CO_Fault!": {
+          "fields": [
+            "Sequence",
+            "FirstTime",
+            "LastTime",
+            "Count",
+            "Severity",
+            "Code",
+            "Detail"
+          ]
+        }
+      },
+      "keys": [
+        "Alias",
+        "Name"
+      ],
+      "managers": [
+        "ppp"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "AuthenticationProtocol": {
+          "type": "choice",
+          "values": [
+            "None",
+            "PAP",
+            "CHAP"
+          ],
+          "writable": false
+        },
+        "ConnectionStatus": {
+          "type": "choice",
+          "values": [
+            "Unconfigured",
+            "Connecting",
+            "Authenticating",
+            "Connected",
+            "Disconnecting",
+            "Disconnected"
+          ],
+          "writable": false
+        },
+        "CurrentMRUSize": {
+          "type": "uint",
+          "writable": false
+        },
+        "Enable": {
+          "default": "true",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "IPCPEnable": {
+          "default": "true",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "IPv6CPEnable": {
+          "default": "true",
+          "link": true,
+          "type": "bool",
+          "writable": true
+        },
+        "LCPEcho": {
+          "default": "10",
+          "link": true,
+          "max": 3600,
+          "min": 0,
+          "type": "int",
+          "writable": true
+        },
+        "LCPEchoRetry": {
+          "default": "3",
+          "link": true,
+          "max": 100,
+          "min": 1,
+          "type": "int",
+          "writable": true
+        },
+        "LastConnectionError": {
+          "type": "choice",
+          "values": [
+            "ERROR_NONE",
+            "ERROR_NO_ANSWER",
+            "ERROR_ISP_TIME_OUT",
+            "ERROR_NOT_ENABLED_FOR_INTERNET",
+            "ERROR_AUTHENTICATION_FAILURE",
+            "ERROR_ISP_DISCONNECT",
+            "ERROR_IP_CONFIGURATION"
+          ],
+          "writable": false
+        },
+        "LowerLayers": {
+          "link": true,
+          "tables": [
+            "Device.Ethernet.Interface.",
+            "Device.Ethernet.VLANTermination."
+          ],
+          "type": "row",
+          "writable": true
+        },
+        "MaxMRUSize": {
+          "default": "1500",
+          "link": true,
+          "max": 9000,
+          "min": 576,
+          "type": "int",
+          "writable": true
+        },
+        "Name": {
+          "key": true,
+          "max": 16,
+          "type": "text",
+          "writable": false
+        },
+        "Password": {
+          "link": true,
+          "max": 255,
+          "type": "secret",
+          "writable": true
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Down",
+            "Up",
+            "Dormant",
+            "LowerLayerDown",
+            "Error"
+          ],
+          "writable": false
+        },
+        "Username": {
+          "link": true,
+          "max": 255,
+          "type": "text",
+          "writable": true
+        },
+        "X_ISPX-CO_AuthFailureCount": {
+          "type": "uint",
+          "writable": false
+        },
+        "X_ISPX-CO_DisconnectCount": {
+          "type": "uint",
+          "writable": false
+        },
+        "X_ISPX-CO_FaultNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "X_ISPX-CO_LargestSent": {
+          "type": "uint",
+          "writable": false
+        },
+        "X_ISPX-CO_TimeoutCount": {
+          "type": "uint",
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.PPP.Interface.{i}.IPCP.": {
+      "managers": [
+        "ppp"
+      ],
+      "parameters": {
+        "DNSServers": {
+          "max_items": 4,
+          "of": {
+            "type": "ipv4"
+          },
+          "type": "list",
+          "writable": false
+        },
+        "LocalIPAddress": {
+          "type": "ipv4",
+          "writable": false
+        },
+        "RemoteIPAddress": {
+          "type": "ipv4",
+          "writable": false
+        }
+      }
+    },
+    "Device.PPP.Interface.{i}.IPv6CP.": {
+      "managers": [
+        "ppp"
+      ],
+      "parameters": {
+        "LocalInterfaceIdentifier": {
+          "type": "ipv6",
+          "writable": false
+        },
+        "RemoteInterfaceIdentifier": {
+          "type": "ipv6",
+          "writable": false
+        }
+      }
+    },
+    "Device.PPP.Interface.{i}.PPPoE.": {
+      "managers": [
+        "ppp"
+      ],
+      "parameters": {
+        "ACName": {
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "ServiceName": {
+          "link": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "SessionID": {
+          "type": "uint",
+          "writable": false
+        }
+      }
+    },
+    "Device.PPP.Interface.{i}.Stats.": {
+      "managers": [
+        "ppp"
+      ],
+      "parameters": {
+        "BytesReceived": {
+          "type": "ulong",
+          "writable": false
+        },
+        "BytesSent": {
+          "type": "ulong",
+          "writable": false
+        },
+        "DiscardPacketsReceived": {
+          "type": "ulong",
+          "writable": false
+        },
+        "DiscardPacketsSent": {
+          "type": "ulong",
+          "writable": false
+        },
+        "ErrorsReceived": {
+          "type": "ulong",
+          "writable": false
+        },
+        "ErrorsSent": {
+          "type": "ulong",
+          "writable": false
+        },
+        "PacketsReceived": {
+          "type": "ulong",
+          "writable": false
+        },
+        "PacketsSent": {
+          "type": "ulong",
+          "writable": false
+        }
+      }
+    },
+    "Device.PPP.Interface.{i}.X_ISPX-CO_Fault.{i}.": {
+      "creatable": false,
+      "keys": [
+        "Sequence"
+      ],
+      "managers": [
+        "ppp"
+      ],
+      "parameters": {
+        "Code": {
+          "max": 64,
+          "type": "text",
+          "writable": false
+        },
+        "Count": {
+          "type": "uint",
+          "writable": false
+        },
+        "Detail": {
+          "max": 128,
+          "type": "text",
+          "writable": false
+        },
+        "FirstTime": {
+          "type": "datetime",
+          "writable": false
+        },
+        "LastTime": {
+          "type": "datetime",
+          "writable": false
+        },
+        "Sequence": {
+          "key": true,
+          "type": "uint",
+          "writable": false
+        },
+        "Severity": {
+          "type": "choice",
+          "values": [
+            "Info",
+            "Warning",
+            "Error"
+          ],
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.RouterAdvertisement.": {
+      "managers": [
+        "dhcp-server"
+      ],
+      "parameters": {
+        "InterfaceSettingNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        }
+      }
+    },
+    "Device.RouterAdvertisement.InterfaceSetting.{i}.": {
+      "creatable": true,
+      "keys": [
+        "Alias",
+        "Interface"
+      ],
+      "managers": [
+        "dhcp-server"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Enable": {
+          "default": "true",
+          "type": "bool",
+          "writable": true
+        },
+        "Interface": {
+          "key": true,
+          "tables": [
+            "Device.IP.Interface."
+          ],
+          "type": "row",
+          "writable": true
+        },
+        "MaxRtrAdvInterval": {
+          "default": "600",
+          "max": 1800,
+          "min": 4,
+          "type": "int",
+          "writable": true
+        },
+        "MinRtrAdvInterval": {
+          "default": "200",
+          "max": 1350,
+          "min": 3,
+          "type": "int",
+          "writable": true
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Disabled",
+            "Enabled",
+            "Error"
+          ],
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.SSH.": {
+      "managers": [
+        "ssh"
+      ],
+      "parameters": {
+        "Enable": {
+          "default": "true",
+          "type": "bool",
+          "writable": true
+        },
+        "ServerNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Disabled",
+            "Enabled",
+            "Error",
+            "Error_Misconfigured"
+          ],
+          "writable": false
+        }
+      }
+    },
+    "Device.SSH.Server.{i}.": {
+      "creatable": true,
+      "keys": [
+        "Alias"
+      ],
+      "managers": [
+        "ssh"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "AllowAllIPv4": {
+          "default": "false",
+          "type": "bool",
+          "writable": true
+        },
+        "AllowAllIPv6": {
+          "default": "false",
+          "type": "bool",
+          "writable": true
+        },
+        "AllowRootLogin": {
+          "default": "false",
+          "type": "bool",
+          "writable": true
+        },
+        "Enable": {
+          "default": "false",
+          "type": "bool",
+          "writable": true
+        },
+        "IPv4AllowedSourcePrefix": {
+          "max_items": 16,
+          "of": {
+            "max": 18,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": true
+        },
+        "IPv6AllowedSourcePrefix": {
+          "max_items": 16,
+          "of": {
+            "max": 43,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": true
+        },
+        "Interface": {
+          "tables": [
+            "Device.IP.Interface."
+          ],
+          "type": "row",
+          "writable": true
+        },
+        "Port": {
+          "default": "22",
+          "max": 65535,
+          "min": 1,
+          "type": "int",
+          "writable": true
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Disabled",
+            "Enabled",
+            "Error",
+            "Error_Misconfigured"
+          ],
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.SoftwareModules.": {
+      "checks": true,
+      "commands": {
+        "InstallDU()": {
+          "input": [
+            "URL",
+            "Username",
+            "Password",
+            "Privileged",
+            "DisableAutoStart",
+            "RequiredRoles",
+            "OptionalRoles",
+            "RegisterTrustPaths",
+            "ModuleVersion",
+            "UUID",
+            "ExecutionEnvRef",
+            "Resources.AllocatedDiskSpace",
+            "Resources.AllocatedMemory",
+            "Resources.AllocatedCPUPercent",
+            "NetworkConfig.ShareParentNetwork",
+            "NetworkConfig.AccessInterfaces",
+            "HostObject.{i}.Source",
+            "HostObject.{i}.Destination",
+            "HostObject.{i}.Options",
+            "EnvVariable.{i}.Key",
+            "EnvVariable.{i}.Value",
+            "ApplicationData.{i}.Name",
+            "ApplicationData.{i}.Capacity",
+            "ApplicationData.{i}.Encrypted",
+            "ApplicationData.{i}.Retain",
+            "ApplicationData.{i}.AccessPath"
+          ],
+          "longest": 3600,
+          "output": [
+            "UUID",
+            "Version",
+            "ExecEnvRef"
+          ]
+        }
+      },
+      "events": {
+        "DUStateChange!": {
+          "fields": [
+            "UUID",
+            "DeploymentUnitRef",
+            "Version",
+            "CurrentState",
+            "Resolved",
+            "ExecutionUnitRefList",
+            "StartTime",
+            "CompleteTime",
+            "OperationPerformed",
+            "FaultCode",
+            "FaultString"
+          ]
+        }
+      },
+      "managers": [
+        "apps"
+      ],
+      "parameters": {
+        "DeploymentUnitNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "ExecEnvNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "ExecutionUnitNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        }
+      }
+    },
+    "Device.SoftwareModules.DeploymentUnit.{i}.": {
+      "checks": true,
+      "commands": {
+        "Uninstall()": {
+          "input": [
+            "RetainData"
+          ],
+          "output": []
+        },
+        "Update()": {
+          "input": [
+            "URL",
+            "Username",
+            "Password",
+            "Privileged",
+            "DisableAutoStart",
+            "RequiredRoles",
+            "OptionalRoles",
+            "RegisterTrustPaths",
+            "ModuleVersion",
+            "RetainData",
+            "Resources.AllocatedDiskSpace",
+            "Resources.AllocatedMemory",
+            "Resources.AllocatedCPUPercent",
+            "NetworkConfig.ShareParentNetwork",
+            "NetworkConfig.AccessInterfaces",
+            "HostObject.{i}.Source",
+            "HostObject.{i}.Destination",
+            "HostObject.{i}.Options",
+            "EnvVariable.{i}.Key",
+            "EnvVariable.{i}.Value",
+            "ApplicationData.{i}.Name",
+            "ApplicationData.{i}.Capacity",
+            "ApplicationData.{i}.Encrypted",
+            "ApplicationData.{i}.Retain",
+            "ApplicationData.{i}.AccessPath"
+          ],
+          "longest": 3600,
+          "output": []
+        }
+      },
+      "creatable": true,
+      "keys": [
+        "UUID"
+      ],
+      "managers": [
+        "apps"
+      ],
+      "parameters": {
+        "Alias": {
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "DUID": {
+          "max": 64,
+          "type": "text",
+          "writable": false
+        },
+        "ExecutionEnvRef": {
+          "max": 128,
+          "type": "text",
+          "writable": true
+        },
+        "ExecutionUnitList": {
+          "max_items": 32,
+          "of": {
+            "max": 256,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": false
+        },
+        "Installed": {
+          "type": "datetime",
+          "writable": false
+        },
+        "LastUpdate": {
+          "type": "datetime",
+          "writable": false
+        },
+        "Name": {
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Resolved": {
+          "type": "bool",
+          "writable": false
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Installing",
+            "Installed",
+            "Updating",
+            "Uninstalling",
+            "Uninstalled"
+          ],
+          "writable": false
+        },
+        "URL": {
+          "max": 2048,
+          "type": "text",
+          "writable": true
+        },
+        "UUID": {
+          "key": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Version": {
+          "max": 32,
+          "type": "text",
+          "writable": true
+        }
+      },
+      "table": true
+    },
+    "Device.SoftwareModules.ExecEnv.{i}.": {
+      "checks": true,
+      "creatable": true,
+      "keys": [
+        "Alias"
+      ],
+      "managers": [
+        "apps"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "AllocatedCPUPercent": {
+          "default": "50",
+          "max": 100,
+          "min": -1,
+          "type": "int",
+          "writable": true
+        },
+        "AllocatedDiskSpace": {
+          "default": "8192",
+          "max": 4194304,
+          "min": -1,
+          "type": "int",
+          "writable": true
+        },
+        "AllocatedMemory": {
+          "default": "65536",
+          "max": 4194304,
+          "min": -1,
+          "type": "int",
+          "writable": true
+        },
+        "ApplicationDataNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "AvailableDiskSpace": {
+          "max": 4194304,
+          "min": -1,
+          "type": "int",
+          "writable": false
+        },
+        "AvailableRoles": {
+          "max_items": 32,
+          "of": {
+            "max": 256,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": false
+        },
+        "Enable": {
+          "default": "true",
+          "type": "bool",
+          "writable": true
+        },
+        "Name": {
+          "max": 64,
+          "type": "text",
+          "writable": false
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Up",
+            "Error",
+            "Disabled",
+            "Restarting"
+          ],
+          "writable": false
+        },
+        "Type": {
+          "max": 32,
+          "type": "text",
+          "writable": false
+        },
+        "Vendor": {
+          "max": 64,
+          "type": "text",
+          "writable": false
+        },
+        "Version": {
+          "max": 32,
+          "type": "text",
+          "writable": false
+        },
+        "X_ISPX-CO_Allowed": {
+          "max_items": 32,
+          "of": {
+            "max": 256,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": true
+        },
+        "X_ISPX-CO_DailyFlashBudgetKiB": {
+          "default": "0",
+          "max": 4194304,
+          "min": 0,
+          "type": "int",
+          "writable": true
+        },
+        "X_ISPX-CO_FlashBadBlocks": {
+          "type": "uint",
+          "writable": false
+        },
+        "X_ISPX-CO_FlashDailyBudgetKiB": {
+          "type": "uint",
+          "writable": false
+        },
+        "X_ISPX-CO_FlashEraseCycles": {
+          "type": "uint",
+          "writable": false
+        },
+        "X_ISPX-CO_FlashLifeYears": {
+          "default": "10",
+          "max": 100,
+          "min": 1,
+          "type": "int",
+          "writable": true
+        },
+        "X_ISPX-CO_FlashMaxEraseCount": {
+          "type": "uint",
+          "writable": false
+        },
+        "X_ISPX-CO_FlashWearPercent": {
+          "type": "uint",
+          "writable": false
+        },
+        "X_ISPX-CO_FlashWrittenTodayKiB": {
+          "type": "uint",
+          "writable": false
+        },
+        "X_ISPX-CO_MarkedApps": {
+          "max_items": 32,
+          "of": {
+            "max": 256,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": false
+        },
+        "X_ISPX-CO_NetworkRange": {
+          "default": "172.30.0.0/16",
+          "max": 64,
+          "type": "text",
+          "writable": true
+        }
+      },
+      "table": true
+    },
+    "Device.SoftwareModules.ExecEnv.{i}.ApplicationData.{i}.": {
+      "checks": true,
+      "creatable": true,
+      "keys": [
+        "Alias"
+      ],
+      "managers": [
+        "apps"
+      ],
+      "parameters": {
+        "AccessPath": {
+          "max": 256,
+          "type": "text",
+          "writable": true
+        },
+        "Alias": {
+          "key": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "ApplicationUUID": {
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Capacity": {
+          "default": "1",
+          "max": 4096,
+          "min": 1,
+          "type": "int",
+          "writable": true
+        },
+        "Encrypted": {
+          "default": "false",
+          "type": "bool",
+          "writable": true
+        },
+        "Name": {
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Retain": {
+          "default": "Forever",
+          "type": "choice",
+          "values": [
+            "UntilStopped",
+            "Forever"
+          ],
+          "writable": true
+        },
+        "Utilization": {
+          "type": "uint",
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.SoftwareModules.ExecutionUnit.{i}.": {
+      "checks": true,
+      "commands": {
+        "SetRequestedState()": {
+          "input": [
+            "RequestedState"
+          ],
+          "output": []
+        }
+      },
+      "creatable": true,
+      "keys": [
+        "EUID"
+      ],
+      "managers": [
+        "apps"
+      ],
+      "parameters": {
+        "Alias": {
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "AllocatedCPUPercent": {
+          "default": "-1",
+          "max": 100,
+          "min": -1,
+          "type": "int",
+          "writable": true
+        },
+        "AllocatedDiskSpace": {
+          "default": "0",
+          "max": 4194304,
+          "min": -1,
+          "type": "int",
+          "writable": true
+        },
+        "AllocatedMemory": {
+          "default": "8192",
+          "max": 4194304,
+          "min": -1,
+          "type": "int",
+          "writable": true
+        },
+        "ApplicationDataList": {
+          "max_items": 32,
+          "of": {
+            "max": 256,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": false
+        },
+        "AutoStart": {
+          "default": "true",
+          "type": "bool",
+          "writable": true
+        },
+        "DiskSpaceInUse": {
+          "max": 4194304,
+          "min": -1,
+          "type": "int",
+          "writable": false
+        },
+        "EUID": {
+          "key": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "EnvVariableNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "ExecutionEnvRef": {
+          "max": 128,
+          "type": "text",
+          "writable": true
+        },
+        "ExecutionFaultCode": {
+          "type": "choice",
+          "values": [
+            "NoFault",
+            "FailureOnStart",
+            "FailureOnAutoStart",
+            "FailureOnStop",
+            "FailureWhileActive",
+            "DependencyFailure",
+            "UnStartable"
+          ],
+          "writable": false
+        },
+        "ExecutionFaultMessage": {
+          "max": 256,
+          "type": "text",
+          "writable": false
+        },
+        "HostObjectNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "MemoryInUse": {
+          "max": 4194304,
+          "min": -1,
+          "type": "int",
+          "writable": false
+        },
+        "Name": {
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "OptionalRoles": {
+          "max_items": 32,
+          "of": {
+            "max": 256,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": true
+        },
+        "Privileged": {
+          "default": "false",
+          "type": "bool",
+          "writable": true
+        },
+        "References": {
+          "max_items": 32,
+          "of": {
+            "max": 256,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": false
+        },
+        "RegisterTrustPaths": {
+          "max_items": 32,
+          "of": {
+            "max": 256,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": true
+        },
+        "RequiredRoles": {
+          "max_items": 32,
+          "of": {
+            "max": 256,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": true
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Idle",
+            "Starting",
+            "Active",
+            "Stopping",
+            "Restarting"
+          ],
+          "writable": false
+        },
+        "Version": {
+          "max": 32,
+          "type": "text",
+          "writable": false
+        },
+        "X_ISPX-CO_FlashBudgetExceeded": {
+          "type": "bool",
+          "writable": false
+        },
+        "X_ISPX-CO_FlashWrittenTodayKiB": {
+          "type": "uint",
+          "writable": false
+        },
+        "X_ISPX-CO_Marked": {
+          "type": "bool",
+          "writable": false
+        },
+        "X_ISPX-CO_MarkedReasons": {
+          "max_items": 32,
+          "of": {
+            "max": 256,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.SoftwareModules.ExecutionUnit.{i}.AutoRestart.": {
+      "checks": true,
+      "managers": [
+        "apps"
+      ],
+      "parameters": {
+        "Enable": {
+          "default": "false",
+          "type": "bool",
+          "writable": true
+        },
+        "MaximumRetryCount": {
+          "default": "5",
+          "type": "uint",
+          "writable": true
+        },
+        "ResetPeriod": {
+          "default": "600",
+          "type": "uint",
+          "writable": true
+        },
+        "RetryIntervalMultiplier": {
+          "default": "2000",
+          "type": "uint",
+          "writable": true
+        },
+        "RetryMaximumWaitInterval": {
+          "default": "300",
+          "type": "uint",
+          "writable": true
+        },
+        "RetryMinimumWaitInterval": {
+          "default": "5",
+          "type": "uint",
+          "writable": true
+        }
+      }
+    },
+    "Device.SoftwareModules.ExecutionUnit.{i}.EnvVariable.{i}.": {
+      "checks": true,
+      "creatable": true,
+      "keys": [
+        "Alias"
+      ],
+      "managers": [
+        "apps"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Key": {
+          "max": 128,
+          "type": "text",
+          "writable": true
+        },
+        "Value": {
+          "max": 512,
+          "type": "text",
+          "writable": true
+        }
+      },
+      "table": true
+    },
+    "Device.SoftwareModules.ExecutionUnit.{i}.HostObject.{i}.": {
+      "checks": true,
+      "creatable": true,
+      "keys": [
+        "Alias"
+      ],
+      "managers": [
+        "apps"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Destination": {
+          "max": 256,
+          "type": "text",
+          "writable": true
+        },
+        "Options": {
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Source": {
+          "max": 256,
+          "type": "text",
+          "writable": true
+        }
+      },
+      "table": true
+    },
+    "Device.SoftwareModules.ExecutionUnit.{i}.NetworkConfig.": {
+      "checks": true,
+      "managers": [
+        "apps"
+      ],
+      "parameters": {
+        "AccessInterfaceRefList": {
+          "max_items": 32,
+          "of": {
+            "max": 256,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": false
+        },
+        "AccessInterfaces": {
+          "max_items": 32,
+          "of": {
+            "max": 256,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": true
+        },
+        "PortMappingNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "PortMappingRefList": {
+          "max_items": 32,
+          "of": {
+            "max": 256,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": false
+        },
+        "ShareParentNetwork": {
+          "default": "false",
+          "type": "bool",
+          "writable": true
+        },
+        "X_ISPX-CO_Interface": {
+          "max": 16,
+          "type": "text",
+          "writable": false
+        },
+        "X_ISPX-CO_Slot": {
+          "default": "0",
+          "type": "uint",
+          "writable": true
+        }
+      }
+    },
+    "Device.SoftwareModules.ExecutionUnit.{i}.NetworkConfig.PortMapping.{i}.": {
+      "checks": true,
+      "creatable": true,
+      "keys": [
+        "Alias"
+      ],
+      "managers": [
+        "apps"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "ExternalPort": {
+          "default": "0",
+          "max": 65535,
+          "min": 0,
+          "type": "int",
+          "writable": true
+        },
+        "ExternalPortEndRange": {
+          "default": "0",
+          "max": 65535,
+          "min": 0,
+          "type": "int",
+          "writable": true
+        },
+        "Interface": {
+          "max": 128,
+          "type": "text",
+          "writable": true
+        },
+        "InternalPort": {
+          "default": "0",
+          "max": 65535,
+          "min": 0,
+          "type": "int",
+          "writable": true
+        },
+        "Protocol": {
+          "default": "TCP",
+          "max": 8,
+          "type": "text",
+          "writable": true
+        }
+      },
+      "table": true
+    },
+    "Device.Time.": {
+      "managers": [
+        "time"
+      ],
+      "parameters": {
+        "ClientNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "CurrentLocalTime": {
+          "type": "datetime",
+          "writable": false
+        },
+        "Enable": {
+          "default": "true",
+          "type": "bool",
+          "writable": true
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Unsynchronized",
+            "Synchronized",
+            "Disabled",
+            "Error"
+          ],
+          "writable": false
+        },
+        "X_ISPX-CO_ServerInUse": {
+          "max": 255,
+          "type": "text",
+          "writable": false
+        }
+      }
+    },
+    "Device.Time.Client.{i}.": {
+      "creatable": true,
+      "keys": [
+        "Alias"
+      ],
+      "managers": [
+        "time"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "Enable": {
+          "default": "true",
+          "type": "bool",
+          "writable": true
+        },
+        "Interface": {
+          "tables": [
+            "Device.IP.Interface."
+          ],
+          "type": "row",
+          "writable": true
+        },
+        "MaxPoll": {
+          "default": "10",
+          "max": 17,
+          "min": 4,
+          "type": "int",
+          "writable": true
+        },
+        "MinPoll": {
+          "default": "6",
+          "max": 17,
+          "min": 4,
+          "type": "int",
+          "writable": true
+        },
+        "Port": {
+          "default": "123",
+          "max": 65535,
+          "min": 1,
+          "type": "int",
+          "writable": true
+        },
+        "ServerInUse": {
+          "max": 255,
+          "type": "text",
+          "writable": false
+        },
+        "Servers": {
+          "max_items": 8,
+          "of": {
+            "max": 255,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": true
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Unsynchronized",
+            "Synchronized",
+            "Disabled",
+            "Error_FailedToSynchronize"
+          ],
+          "writable": false
+        },
+        "X_ISPX-CO_AfterDHCP": {
+          "default": "false",
+          "type": "bool",
+          "writable": true
+        }
+      },
+      "table": true
+    },
+    "Device.WiFi.": {
+      "checks": true,
+      "commands": {
+        "NeighboringWiFiDiagnostic()": {
+          "input": [],
+          "output": [
+            "Status",
+            "Result.{i}.Radio",
+            "Result.{i}.SSID",
+            "Result.{i}.BSSID",
+            "Result.{i}.Mode",
+            "Result.{i}.Channel",
+            "Result.{i}.SignalStrength",
+            "Result.{i}.SecurityModeEnabled",
+            "Result.{i}.OperatingFrequencyBand",
+            "Result.{i}.OperatingStandards",
+            "Result.{i}.OperatingChannelBandwidth",
+            "Result.{i}.BeaconPeriod"
+          ]
+        }
+      },
+      "managers": [
+        "wifi"
+      ],
+      "parameters": {
+        "AccessPointNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "RadioNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "SSIDNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        }
+      }
+    },
+    "Device.WiFi.AccessPoint.{i}.": {
+      "checks": true,
+      "creatable": true,
+      "keys": [
+        "Alias",
+        "SSIDReference"
+      ],
+      "managers": [
+        "wifi"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "AssociatedDeviceNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "Enable": {
+          "default": "true",
+          "type": "bool",
+          "writable": true
+        },
+        "IsolationEnable": {
+          "default": "false",
+          "type": "bool",
+          "writable": true
+        },
+        "MaxAllowedAssociations": {
+          "default": "0",
+          "type": "uint",
+          "writable": true
+        },
+        "SSIDAdvertisementEnabled": {
+          "default": "true",
+          "type": "bool",
+          "writable": true
+        },
+        "SSIDReference": {
+          "key": true,
+          "tables": [
+            "Device.WiFi.SSID."
+          ],
+          "type": "row",
+          "writable": true
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Disabled",
+            "Enabled",
+            "Error_Misconfigured",
+            "Error"
+          ],
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.WiFi.AccessPoint.{i}.AssociatedDevice.{i}.": {
+      "checks": true,
+      "creatable": false,
+      "keys": [
+        "MACAddress"
+      ],
+      "managers": [
+        "wifi"
+      ],
+      "parameters": {
+        "Active": {
+          "type": "bool",
+          "writable": false
+        },
+        "LastDataDownlinkRate": {
+          "type": "uint",
+          "writable": false
+        },
+        "LastDataUplinkRate": {
+          "type": "uint",
+          "writable": false
+        },
+        "MACAddress": {
+          "key": true,
+          "type": "mac",
+          "writable": false
+        },
+        "SignalStrength": {
+          "max": 0,
+          "min": -200,
+          "type": "int",
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.WiFi.AccessPoint.{i}.Security.": {
+      "checks": true,
+      "managers": [
+        "wifi"
+      ],
+      "parameters": {
+        "KeyPassphrase": {
+          "max": 63,
+          "type": "secret",
+          "writable": true
+        },
+        "ModeEnabled": {
+          "default": "WPA3-Personal-Transition",
+          "type": "choice",
+          "values": [
+            "WPA2-Personal",
+            "WPA3-Personal",
+            "WPA3-Personal-Transition"
+          ],
+          "writable": true
+        },
+        "ModesSupported": {
+          "max_items": 8,
+          "of": {
+            "type": "choice",
+            "values": [
+              "WPA2-Personal",
+              "WPA3-Personal",
+              "WPA3-Personal-Transition"
+            ]
+          },
+          "type": "list",
+          "writable": false
+        },
+        "SAEPassphrase": {
+          "max": 63,
+          "type": "secret",
+          "writable": true
+        }
+      }
+    },
+    "Device.WiFi.DataElements.FailedConnectionEvent.": {
+      "checks": true,
+      "events": {
+        "FailedConnection!": {
+          "fields": [
+            "BSSID",
+            "MACAddress",
+            "StatusCode",
+            "ReasonCode",
+            "TimeStamp"
+          ]
+        }
+      },
+      "managers": [
+        "wifi"
+      ],
+      "parameters": {
+        "FailedConnectionEventDataNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        }
+      }
+    },
+    "Device.WiFi.DataElements.FailedConnectionEvent.FailedConnectionEventData.{i}.": {
+      "checks": true,
+      "creatable": false,
+      "managers": [
+        "wifi"
+      ],
+      "parameters": {
+        "BSSID": {
+          "type": "mac",
+          "writable": false
+        },
+        "MACAddress": {
+          "type": "mac",
+          "writable": false
+        },
+        "ReasonCode": {
+          "type": "uint",
+          "writable": false
+        },
+        "StatusCode": {
+          "type": "uint",
+          "writable": false
+        },
+        "TimeStamp": {
+          "type": "datetime",
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.WiFi.DataElements.Network.": {
+      "checks": true,
+      "events": {
+        "X_ISPX-CO_Steered!": {
+          "fields": [
+            "MACAddress",
+            "Time",
+            "APOrigin",
+            "TriggerEvent",
+            "SteeringApproach",
+            "APDestination",
+            "SteeringDuration",
+            "X_ISPX-CO_UpTime",
+            "X_ISPX-CO_Outcome",
+            "X_ISPX-CO_SignalBefore",
+            "X_ISPX-CO_SignalAfter"
+          ]
+        }
+      },
+      "managers": [
+        "wifi"
+      ],
+      "parameters": {
+        "DeviceNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        }
+      }
+    },
+    "Device.WiFi.DataElements.Network.Device.{i}.": {
+      "checks": true,
+      "creatable": false,
+      "hardware": true,
+      "keys": [
+        "ID"
+      ],
+      "managers": [
+        "wifi"
+      ],
+      "parameters": {
+        "ID": {
+          "key": true,
+          "max": 64,
+          "type": "place",
+          "writable": true
+        },
+        "RadioNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.WiFi.DataElements.Network.Device.{i}.Radio.{i}.": {
+      "checks": true,
+      "creatable": false,
+      "hardware": true,
+      "keys": [
+        "ID"
+      ],
+      "managers": [
+        "wifi"
+      ],
+      "parameters": {
+        "BSSNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        },
+        "ID": {
+          "key": true,
+          "max": 64,
+          "type": "place",
+          "writable": true
+        },
+        "RCPISteeringThreshold": {
+          "default": "70",
+          "max": 220,
+          "min": 0,
+          "type": "int",
+          "writable": true
+        },
+        "SteeringPolicy": {
+          "default": "1",
+          "max": 2,
+          "min": 0,
+          "type": "int",
+          "writable": true
+        }
+      },
+      "table": true
+    },
+    "Device.WiFi.DataElements.Network.Device.{i}.Radio.{i}.BSS.{i}.": {
+      "checks": true,
+      "creatable": false,
+      "keys": [
+        "BSSID"
+      ],
+      "managers": [
+        "wifi"
+      ],
+      "parameters": {
+        "BSSID": {
+          "key": true,
+          "type": "mac",
+          "writable": false
+        },
+        "SSID": {
+          "max": 32,
+          "type": "text",
+          "writable": false
+        },
+        "STANumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.WiFi.DataElements.Network.Device.{i}.Radio.{i}.BSS.{i}.STA.{i}.": {
+      "checks": true,
+      "creatable": false,
+      "keys": [
+        "MACAddress"
+      ],
+      "managers": [
+        "wifi"
+      ],
+      "parameters": {
+        "MACAddress": {
+          "key": true,
+          "type": "mac",
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.WiFi.DataElements.Network.Device.{i}.Radio.{i}.BSS.{i}.STA.{i}.MultiAPSTA.": {
+      "checks": true,
+      "managers": [
+        "wifi"
+      ],
+      "parameters": {
+        "SteeringHistoryNumberOfEntries": {
+          "type": "uint",
+          "writable": false
+        }
+      }
+    },
+    "Device.WiFi.DataElements.Network.Device.{i}.Radio.{i}.BSS.{i}.STA.{i}.MultiAPSTA.SteeringHistory.{i}.": {
+      "checks": true,
+      "creatable": false,
+      "managers": [
+        "wifi"
+      ],
+      "parameters": {
+        "APDestination": {
+          "max": 17,
+          "type": "text",
+          "writable": false
+        },
+        "APOrigin": {
+          "max": 17,
+          "type": "text",
+          "writable": false
+        },
+        "SteeringApproach": {
+          "max": 16,
+          "type": "text",
+          "writable": false
+        },
+        "SteeringDuration": {
+          "type": "uint",
+          "writable": false
+        },
+        "Time": {
+          "type": "datetime",
+          "writable": false
+        },
+        "TriggerEvent": {
+          "max": 32,
+          "type": "text",
+          "writable": false
+        },
+        "X_ISPX-CO_Outcome": {
+          "type": "choice",
+          "values": [
+            "Moved",
+            "Stayed",
+            "CouldNotJoin",
+            "CameBack",
+            "Gone"
+          ],
+          "writable": false
+        },
+        "X_ISPX-CO_SignalAfter": {
+          "max": 0,
+          "min": -200,
+          "type": "int",
+          "writable": false
+        },
+        "X_ISPX-CO_SignalBefore": {
+          "max": 0,
+          "min": -200,
+          "type": "int",
+          "writable": false
+        },
+        "X_ISPX-CO_UpTime": {
+          "type": "uint",
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.WiFi.DataElements.Network.MultiAPSteeringSummaryStats.": {
+      "checks": true,
+      "managers": [
+        "wifi"
+      ],
+      "parameters": {
+        "BTMAttempts": {
+          "type": "ulong",
+          "writable": false
+        },
+        "BTMFailures": {
+          "type": "ulong",
+          "writable": false
+        },
+        "BTMSuccesses": {
+          "type": "ulong",
+          "writable": false
+        },
+        "BlacklistAttempts": {
+          "type": "ulong",
+          "writable": false
+        },
+        "BlacklistFailures": {
+          "type": "ulong",
+          "writable": false
+        },
+        "BlacklistSuccesses": {
+          "type": "ulong",
+          "writable": false
+        }
+      }
+    },
+    "Device.WiFi.Radio.{i}.": {
+      "checks": true,
+      "creatable": false,
+      "hardware": true,
+      "keys": [
+        "Alias",
+        "Name"
+      ],
+      "managers": [
+        "wifi"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "max": 64,
+          "type": "place",
+          "writable": true
+        },
+        "AutoChannelEnable": {
+          "default": "true",
+          "type": "bool",
+          "writable": true
+        },
+        "AutoChannelSupported": {
+          "type": "bool",
+          "writable": false
+        },
+        "Channel": {
+          "default": "0",
+          "max": 255,
+          "min": 0,
+          "type": "int",
+          "writable": true
+        },
+        "ChannelsInUse": {
+          "max_items": 128,
+          "of": {
+            "max": 8,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": false
+        },
+        "CurrentOperatingChannelBandwidth": {
+          "max": 16,
+          "type": "text",
+          "writable": false
+        },
+        "Enable": {
+          "default": "true",
+          "type": "bool",
+          "writable": true
+        },
+        "MaxSupportedAssociations": {
+          "type": "uint",
+          "writable": false
+        },
+        "MaxSupportedSSIDs": {
+          "type": "uint",
+          "writable": false
+        },
+        "Name": {
+          "key": true,
+          "max": 64,
+          "type": "text",
+          "writable": false
+        },
+        "OperatingChannelBandwidth": {
+          "default": "Auto",
+          "max": 16,
+          "type": "text",
+          "writable": true
+        },
+        "OperatingFrequencyBand": {
+          "max": 8,
+          "type": "text",
+          "writable": true
+        },
+        "OperatingStandards": {
+          "max_items": 8,
+          "of": {
+            "max": 4,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": true
+        },
+        "PossibleChannels": {
+          "max_items": 128,
+          "of": {
+            "max": 8,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": false
+        },
+        "RegulatoryDomain": {
+          "max": 3,
+          "type": "text",
+          "writable": true
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Down",
+            "Up",
+            "Dormant",
+            "NotPresent",
+            "LowerLayerDown",
+            "Error"
+          ],
+          "writable": false
+        },
+        "SupportedFrequencyBands": {
+          "max_items": 8,
+          "of": {
+            "max": 8,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": false
+        },
+        "SupportedOperatingChannelBandwidths": {
+          "max_items": 8,
+          "of": {
+            "max": 16,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": false
+        },
+        "SupportedStandards": {
+          "max_items": 8,
+          "of": {
+            "max": 4,
+            "type": "text"
+          },
+          "type": "list",
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.WiFi.SSID.{i}.": {
+      "checks": true,
+      "creatable": true,
+      "keys": [
+        "Alias",
+        "BSSID",
+        "Name"
+      ],
+      "managers": [
+        "wifi"
+      ],
+      "parameters": {
+        "Alias": {
+          "key": true,
+          "max": 64,
+          "type": "text",
+          "writable": true
+        },
+        "BSSID": {
+          "key": true,
+          "type": "mac",
+          "writable": false
+        },
+        "Enable": {
+          "default": "true",
+          "type": "bool",
+          "writable": true
+        },
+        "LowerLayers": {
+          "tables": [
+            "Device.WiFi.Radio."
+          ],
+          "type": "row",
+          "writable": true
+        },
+        "MACAddress": {
+          "type": "mac",
+          "writable": false
+        },
+        "Name": {
+          "key": true,
+          "max": 16,
+          "type": "text",
+          "writable": false
+        },
+        "SSID": {
+          "max": 32,
+          "type": "text",
+          "writable": true
+        },
+        "Status": {
+          "type": "choice",
+          "values": [
+            "Down",
+            "Up",
+            "Dormant",
+            "NotPresent",
+            "LowerLayerDown",
+            "Error"
+          ],
+          "writable": false
+        }
+      },
+      "table": true
+    },
+    "Device.WiFi.SSID.{i}.Stats.": {
+      "checks": true,
+      "managers": [
+        "wifi"
+      ],
+      "parameters": {
+        "BytesReceived": {
+          "type": "ulong",
+          "writable": false
+        },
+        "BytesSent": {
+          "type": "ulong",
+          "writable": false
+        },
+        "DiscardPacketsReceived": {
+          "type": "ulong",
+          "writable": false
+        },
+        "DiscardPacketsSent": {
+          "type": "ulong",
+          "writable": false
+        },
+        "ErrorsReceived": {
+          "type": "ulong",
+          "writable": false
+        },
+        "ErrorsSent": {
+          "type": "ulong",
+          "writable": false
+        },
+        "PacketsReceived": {
+          "type": "ulong",
+          "writable": false
+        },
+        "PacketsSent": {
+          "type": "ulong",
+          "writable": false
+        }
+      }
+    }
+  },
+  "schema_version": 1
+}
